@@ -59,7 +59,7 @@ namespace KassirSatisSistemi
         {
             Console.WriteLine("CHEK");
             Console.WriteLine("Tarix:"+Date);
-            foreach(var i in Items)
+            foreach(SaleItem i in Items)
             {
                 Console.WriteLine(i.Product.GetAd()+" x"+i.Say+"="+i.Total());
             }
@@ -81,7 +81,7 @@ namespace KassirSatisSistemi
 
         public Mehsul FindById(int id)
         {
-            foreach(var p in products)
+            foreach(Mehsul p in products)
             {
                 if(p.GetId()==id)return p;
             }
@@ -93,7 +93,7 @@ namespace KassirSatisSistemi
         public double DailyTotal()
         {
             double sum=0;
-            foreach(var s in sales)sum+=s.GetTotal();
+            foreach(Sale s in sales)sum+=s.GetTotal();
             return sum;
         }
 
@@ -194,7 +194,7 @@ namespace KassirSatisSistemi
 
                 else if(secim==5)
                 {
-                    foreach(var p in db.GetAll())
+                    foreach(Mehsul p in db.GetAll())
                     {
                         p.Melumat();
                     }
